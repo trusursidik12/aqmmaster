@@ -50,6 +50,7 @@ class sensors extends CI_Controller
 			@eval("\$$param_id = $formula;");
 			if ($molecular_mass > 0)
 				@eval("\$$param_id_mg = round(\$$param_id * $molecular_mass / 24.45 * 1000,3);");
+				@$$param_id_mg = (float) substr($$param_id_mg, 0, 4);
 
 			if (isset($_GET["unit"]) && $molecular_mass > 0) {
 				if ($_GET["unit"] == "ppb") {
@@ -58,6 +59,7 @@ class sensors extends CI_Controller
 				}
 				if ($_GET["unit"] == "ug") {
 					@eval("\$$param_id = round(\$$param_id * $molecular_mass / 24.45 * 1000,0);");
+					$$param_id = (float) substr($$param_id, 0, 4);
 					$default_unit = "ug/m3";
 				}
 			}
