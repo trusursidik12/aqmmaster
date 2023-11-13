@@ -287,7 +287,7 @@
 	<script>
 		function cek_is_online() {
 			$.ajax({
-				url: "http://api.trusur.tech/api/is_connect.php",
+				url: "https://api.trusur.tech/api/is_connect.php",
 				success: function(result) {
 					if (result == "1") {
 						$("#online_indicator").html("<h6 style='color:#00FF00;'>Internet Connected</h6>");

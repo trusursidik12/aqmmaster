@@ -49,40 +49,40 @@ if($result = $db->query("SELECT * FROM aqm_data WHERE (sent is NULL OR sent = 0)
 	}
 }
 if(isset($arr)){
-	foreach($arr as $key => $_data){
-		$data = json_encode($_data["data"]);
-		$curl = curl_init();
-		curl_setopt_array($curl, array(
-			CURLOPT_URL => "http://".$server_host."/server_side/api/put_data.php",
-			CURLOPT_RETURNTRANSFER => true,
-			CURLOPT_ENCODING => "",
-			CURLOPT_MAXREDIRS => 10,
-			CURLOPT_TIMEOUT => 30,
-			CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-			CURLOPT_CUSTOMREQUEST => "PUT",
-			CURLOPT_USERPWD => "KLHK-2019:Project2016-2019",
-			CURLOPT_POSTFIELDS => $data,
-			CURLOPT_HTTPHEADER => array(
-				"Api-Key: VHJ1c3VyVW5nZ3VsVGVrbnVzYV9wVA==",
-				"cache-control: no-cache",
-				"content-type: application/json"
-			),
-		));
+	// foreach($arr as $key => $_data){
+	// 	$data = json_encode($_data["data"]);
+	// 	$curl = curl_init();
+	// 	curl_setopt_array($curl, array(
+	// 		CURLOPT_URL => "http://".$server_host."/server_side/api/put_data.php",
+	// 		CURLOPT_RETURNTRANSFER => true,
+	// 		CURLOPT_ENCODING => "",
+	// 		CURLOPT_MAXREDIRS => 10,
+	// 		CURLOPT_TIMEOUT => 30,
+	// 		CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+	// 		CURLOPT_CUSTOMREQUEST => "PUT",
+	// 		CURLOPT_USERPWD => "KLHK-2019:Project2016-2019",
+	// 		CURLOPT_POSTFIELDS => $data,
+	// 		CURLOPT_HTTPHEADER => array(
+	// 			"Api-Key: VHJ1c3VyVW5nZ3VsVGVrbnVzYV9wVA==",
+	// 			"cache-control: no-cache",
+	// 			"content-type: application/json"
+	// 		),
+	// 	));
 
-		$response = curl_exec($curl);
-		$err = curl_error($curl);
+	// 	$response = curl_exec($curl);
+	// 	$err = curl_error($curl);
 
-		curl_close($curl);
-		if ($err) {
-			echo "cURL Error #:" . $err;
-		} else {
-			if(strpos(" ".$response,"success") > 0){
-				$db->query("UPDATE aqm_data SET sent=1 WHERE id = '".$_data["data"]["id"]."'");
-			} else {
-				echo $response;
-			}
-		}
-	}
+	// 	curl_close($curl);
+	// 	if ($err) {
+	// 		echo "cURL Error #:" . $err;
+	// 	} else {
+	// 		if(strpos(" ".$response,"success") > 0){
+	// 			$db->query("UPDATE aqm_data SET sent=1 WHERE id = '".$_data["data"]["id"]."'");
+	// 		} else {
+	// 			echo $response;
+	// 		}
+	// 	}
+	// }
 }
 //==============================================KLHK SYNC=============================================
 if($result = $db->query("SELECT * FROM aqm_data WHERE (sent2 is NULL OR sent2 = 0) AND waktu >= '2020-06-11 11:00:00' ORDER BY id LIMIT 50")){

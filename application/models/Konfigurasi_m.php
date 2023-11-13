@@ -10,7 +10,7 @@ class Konfigurasi_m extends CI_Model {
 	
 	public function getConfigurationContent($data){
 		$query = $this->db->get_where('aqm_configuration', ["data" => $data]);
-		return $query->row_array()['content'];
+		return @$query->row_array()['content'];
 	}
 	
 	public function getDataKonfigurasi($id = FALSE){
